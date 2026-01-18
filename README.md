@@ -79,10 +79,6 @@ Manages authentication and session handling using Passport.js.
 - Node.js 18 or higher
 - ElasticSearch (optional, recommended for production)
 
-### Install Dependencies
-```bash
-npm install
-
 ## Testing
 
 Automated tests are implemented using Mocha.
