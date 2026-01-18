@@ -1,0 +1,194 @@
+###this for getClubByName:
+GET http://localhost:9000/api/teams?name=Benfica
+
+###this for getClubByName with limit:
+GET http://localhost:9000/api/teams?name=Benfica&limit=10
+
+###getLeaguesByTeam:  
+GET http://localhost:9000/api/leagues?id=211
+
+
+###createGroup:
+POST http://localhost:9000/api/groups
+Authorization:  3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+    "name" : "Favourite",
+    "description" : "This is my group where I insert my favourite teams"
+} 
+
+###editGroup
+PUT http://localhost:9000/api/groups/13
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+    "name" : "FavouriteEdit",
+    "description" : "This is my group where I insert my fav teams EDIT"
+}
+
+###listAllGroups:
+GET http://localhost:9000/api/groups
+Authorization:  3fa85f64-5717-4562-b3fc-2c963f66afa6
+###deleteGroup: 
+DELETE http://localhost:9000/api/groups/14
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+
+
+###getAGroup
+GET http://localhost:9000/api/groups/13
+Authorization:3fa85f64-5717-4562-b3fc-2c963f66afa6 
+
+###addTeamWithLeagueAndSeasonToGroup:
+PUT http://localhost:9000/api/groups/13/teams
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+    "TeamId" : 211,
+    "LeagueId" : 94 ,
+    "Season": 2020
+} 
+
+###removeTeamFromGroup:
+DELETE http://localhost:9000/api/groups/13/teams
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+    "TeamId" : 211,
+    "LeagueId" : 94 ,
+    "Season": 2020
+}
+
+###createNewUser
+
+POST http://localhost:9000/api/users/Joao
+
+
+
+###
+
+GET http://localhost:9200/groups/_search
+
+###createGroup
+
+POST http://localhost:9200/groups/_doc/2?refresh=wait_for
+Authorization:  3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+    "name" : "Favourite",
+    "id": 2,
+    "description" : "This is my group where I insert my favourite teams",
+    "userId" : 1
+} 
+
+###editGroup
+PUT http://localhost:9200/groups/_doc/2?refresh=wait_for
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+    "name" : "FavouriteEdit",
+    "id" : 2,
+    "description" : "This is my group where I insert my fav teams EDIT",
+    "userId" : 1,
+    "teams": []
+}
+
+###listAllGroups
+
+GET http://localhost:9200/groups/_search
+Authorization:  3fa85f64-5717-4562-b3fc-2c963f66afa6
+
+###deleteGroup
+DELETE http://localhost:9200/groups/_doc/2
+
+###getAGroup
+
+GET http://localhost:9200/groups/_doc/3
+
+###addTeamWithLeagueAndSeasonToGroup
+
+POST http://localhost:9200/groups/_update/12
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+  "script": {
+    "source": "ctx._source.teams.add(params.team)",
+    "params": {
+      "team": {
+        "TeamId": 211,
+        "LeagueId": 94,
+        "Season": 2020
+      }
+    }
+  }
+}
+
+###removeTeamFromGroup:
+
+POST http://localhost:9200/groups/_update/12
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+  "script": {
+    "source": "ctx._source.teams.removeIf(team -> team.TeamId == params.team.TeamId && team.LeagueId == params.team.LeagueId && team.Season == params.team.Season);",
+    "params": {
+      "team": {
+        "TeamId": 211,
+        "LeagueId": 94,
+        "Season": 2020
+      }
+    }
+  }
+}
+
+###createNewUser
+
+PUT http://localhost:9200/users/_doc/1
+Content-Type: application/json
+
+{
+    "name" : "Filipe", 
+    "id" : 1,
+    "token" : "3fa85f64-5717-4562-b3fc-2c963f66afa6" 
+}
+
+###
+GET http://localhost:9200/users/_search
+
+###
+
+DELETE http://localhost:9200/users/_doc/15
+###
+GET http://localhost:9200/_cluster/health
+
+###
+GET http://localhost:9200/_cat/shards?v=true&h=index,shard,prirep,state,node,unassigned.reason&s=state
+
+###
+GET http://localhost:9200/users/_search?q=token:3fa85f64-5717-4562-b3fc-2c963f66afa6
+
+###
+Authorization: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+content-type: application/json
+
+{
+  "size": 1,
+  "sort": [
+    {
+      "userId": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+
+###
+
+GET http://localhost:9200/groups/_doc/3

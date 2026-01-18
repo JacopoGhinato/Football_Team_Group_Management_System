@@ -1,0 +1,478 @@
+
+{
+    "openapi": "3.0.1",
+    "info": {
+      "title": "FOCCACIA",
+      "description": "This is the FOotball Complete Clubs Api and Chelas Internet Application, developed throughout the semester",
+      "contact": {
+        "email": "you@your-company.com"
+      },
+      "license": {
+        "name": "Apache 2.0",
+        "url": "http://www.apache.org/licenses/LICENSE-2.0.html"
+      },
+      "version": "1.0.0"
+    },
+    "servers": [
+      {
+        "url": "http://localhost:9000"
+      }
+    ],
+    "tags": [
+      {
+        "name": "functionalities"
+      }
+    ],
+    "paths": {
+      "/teams?name={teamName}": {
+        "get": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "search clubs by name",
+          "description": "By passing in the correct name, the existing information about that club is returned.",
+          "operationId": "getClubsByName",
+          "parameters": [
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "maximum number of records to return",
+              "schema": {
+                "maximum": 10,
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "search results matching criteria"
+              
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        }
+      },
+      "/leagues?team={teamId}": {
+        "get": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "search leagues by team",
+          "description": "By passing in the club ID, the leagues this club competes in are returned",
+          "operationId": "getLeaguesByTeam",
+          "parameters": [
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "maximum number of records to return",
+              "schema": {
+                "maximum": 10,
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "search results matching criteria",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        }
+      },
+      "/groups/{groupId}": {
+
+        "put": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "updates a group",
+          "description": "updates a group's description and name",
+          "operationId": "updateGroup",
+          "parameters": [
+            {
+              "name": "name",
+              "in": "body",
+              "description": "the new name of this group",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "groupDesc",
+              "in": "body",
+              "description": "updated description of the group",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "userToken",
+              "in": "body",
+              "description": "token that identifies the user that owns the group",
+              "required": true,
+              "schema": {
+                "type": "UUID string"
+              }
+            }
+          ],
+          
+          "responses": {
+            "200": {
+              "description": "group updated",
+              "content": {}
+            },
+            "400": {
+              "description": "bad request",
+              "content": {}
+            },
+            "401": {
+              "description": "unauthorized access to the group",
+              "content": {}
+            },
+            "403": {
+              "description": "forbidden access to the group",
+              "content": {}
+            },
+            "404": {
+              "description": "group not found",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "deletes a group",
+          "description": "delete a group by its ID",
+          "operationId": "deleteGroup",
+          
+          "responses": {
+            "200": {
+              "description": "group deleted",
+              "content": {}
+            },
+            "400": {
+              "description": "bad request",
+              "content": {}
+            },
+            "401": {
+              "description": "unauthorized access",
+              "content": {}
+            },
+            "403": {
+              "description": "forbidden access",
+              "content": {}
+            },
+            "404": {
+              "description": "group not found",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        },
+        "get": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "get a group by its id",
+          "description": "By passing in the correct id, the group is returned",
+          "operationId": "getAGroup",
+          "responses": {
+            "200": {
+              "description": "search results matching criteria",
+              "content": {}
+            },
+            "400": {
+              "description": "bad request",
+              "content": {}
+            },
+            "401": {
+              "description": "unauthorized access",
+              "content": {}
+            },
+            "404": {
+              "description": "group not found ",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        }
+
+      },
+      "/groups": {
+        "get": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "get all groups that belong to this user",
+          "description": "returns all groups belonging to this user",
+          "operationId": "getAllGroups",
+          "parameters": [
+            {
+              "name": "limit",
+              "in": "query",
+              "description": "maximum number of records to return",
+              "schema": {
+                "maximum": 10,
+                "minimum": 0,
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "all groups printed",
+              "content": {}
+            },
+            "401": {
+              "description": "unauthorized access",
+              "content": {}
+            },
+            "403": {
+              "description": "forbidden access",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        },
+        "post": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "create a group with its name",
+          "description": "by passing the group name, group description and user authentication, a new group is created",
+          "operationId": "createGroup",
+          "parameters": [
+            {
+              "name": "groupName",
+              "in": "body",
+              "description": "name of the group to be created",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "groupDesc",
+              "in": "body",
+              "description": "description of the group to be created",
+              "required": true,
+              "schema": {
+                "type": "string"
+              }
+            },
+            {
+              "name": "userToken",
+              "in": "body",
+              "description": "token that identifies the user creating the group",
+              "required": true,
+              "schema": {
+                "type": "UUID string"
+              }
+            }
+          ],
+          "responses": {
+            "201": {
+              "description": "group created",
+              "content": { }
+            },
+            "400": {
+              "description": "bad request",
+              "content": {}
+            },
+            "401": {
+              "description": "unauthorized",
+              "content": {}
+            },
+            "403": {
+              "description": "forbidden",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        }
+      },
+      "groups/{groupId}/teams":{
+        "put": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "adds a team to a group",
+          "description": "updates a group by adding a team's ID, name and venue to the group",
+          "operationId": "addTeams",
+          "parameters": [
+            {
+              "name": "teamId",
+              "in": "path",
+              "description": "ID of the club to get the team to add",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "leagueId",
+              "in": "path",
+              "description": "ID of the league this team played in",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "season",
+              "in": "path",
+              "description": "year that this team played in",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "team added to the group",
+              "content": {}
+            },
+            "400": {
+              "description": "bad request",
+              "content": {}
+            },
+            "401": {
+              "description": "unauthorized access",
+              "content": {}
+            },
+            "403": {
+              "description": "forbidden access",
+              "content": {}
+            },
+            "404": {
+              "description": "group not found",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        },
+        "delete": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "removes a team from a group",
+          "description": "removes a team from a group with this ID, leagueId and season",
+          "operationId": "deleteTeam",
+          "parameters": [
+            {
+              "name": "teamId",
+              "in": "path",
+              "description": "ID of the team to be removed from the group",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "leagueId",
+              "in": "path",
+              "description": "ID of the league the team to be removed played in",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            },
+            {
+              "name": "season",
+              "in": "path",
+              "description": "year the team to be removed played in",
+              "required": true,
+              "schema": {
+                "type": "integer"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "team removed",
+              "content": {}
+            },
+            "400": {
+              "description": "bad request",
+              "content": {}
+            },
+            "401": {
+              "description": "unauthorized access",
+              "content": {}
+            },
+            "403": {
+              "description": "forbidden access",
+              "content": {}
+            },
+            "404": {
+              "description": "team not found",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        }
+      },
+      "/users/{userName}" : {
+        "post": {
+          "tags": [
+            "functionalities"
+          ],
+          "summary": "create a new user",
+          "description": "create a new user with a name and a token generated by crypto.randomUUID()",
+          "operationId": "createNewUser",
+          "responses": {
+            "201": {
+              "description": "user created",
+              "content": {}
+            },
+            "400": {
+              "description": "bad request",
+              "content": {}
+            },
+            "500": {
+              "description": "internal server error",
+              "content": {}
+            }
+          }
+        }
+      }
+    },
+    "x-original-swagger-version": "2.0"
+  }
+  
