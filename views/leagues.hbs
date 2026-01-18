@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title> Football Application</title>
+        
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+        <link rel="stylesheet" href="/css/style.css">
+         <script type='text/javascript' src="/javascript/addTeam.js" defer></script>
+    </head>
+    <body>
+        <!--- Menu --->
+        <a href="/">Home</a> 
+        <a href="/groups">Groups</a>
+
+        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>League Name</th>
+                    <th>Season</th>
+                    <th>Group</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each leagues}}
+                    {{#each this.seasons}}
+                <tr>
+                    <td>{{../name}}</td>
+                    <td>{{this.year}}</td>
+                    <td>
+                        <select class="group-select" data-league-id="{{../id}}" data-season="{{this.year}}">
+                            {{#each ../../groups}}
+                                <option value="{{this.id}}">{{this.name}}</option>
+                            {{/each}}
+                        </select>
+                    </td>
+                    <td>
+                        <input type="hidden" class="team-id" value="{{../../team}}">
+                        <input type="hidden" class="token" value="{{../../token}}">
+                        <button class="btn-add-team">Add</button>
+                    </td>
+                </tr>
+                    {{/each}}
+                {{/each}}
+            </tbody>
+        </table>
+    </body>
+</html> 

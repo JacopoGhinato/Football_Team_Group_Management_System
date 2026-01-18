@@ -1,0 +1,31 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focaccia Web API - Create Group</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Focaccia Web API</h1>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/groups">Groups</a>
+    </nav>
+    <main>
+        <h4>Create Group</h4>
+        <form method="POST" action="/groups">
+            <div>
+                <label for="groupName">Group Name:</label>
+                <input type="text" id="groupName" name="groupName" placeholder="Enter group name" required>
+            </div>
+            <div>
+                <label for="groupDesc">Group Description:</label>
+                <input type="text" id="groupDesc" name="groupDesc" placeholder="Enter group description" required>
+            </div>
+            <button type="submit">Create Group</button>
+        </form>
+    </main>
+</body>
+</html>

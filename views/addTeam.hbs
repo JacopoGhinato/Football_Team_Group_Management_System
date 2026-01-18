@@ -1,0 +1,23 @@
+<html>
+    <head>
+        <title> Foccacia Web API</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <!--- Menu --->
+        <a href="/">Home</a> 
+        <a href="/groups">Groups</a>
+        
+        <h1>Add Team To Group</h1>
+        <form  method="Post" action="/groups/{{group.id}}/teams">
+            <label for="textInput">Team ID:</label>
+            <input type="text" id="textInput" name="teamId">
+            <label for="textInput">League ID:</label>
+            <input type="text" id="textInput" name="leagueId">
+            <label for="textInput">Season:</label>
+            <input type="text" id="textInput" name="season">
+            <input type="submit" value="Add Team" >
+        </form>
+      
+    </body>
+</html>

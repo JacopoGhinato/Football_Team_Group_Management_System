@@ -1,0 +1,22 @@
+<html>
+    <head>
+        <title> Foccacia Web API</title>
+        <link rel="stylesheet" href="/css/style.css">    </head>
+        <script type='text/javascript' src="/javascript/editGroup.js" defer></script>
+    <body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/groups">Groups</a>
+    </nav>
+    <main>
+        <h1>Edit Group</h1>
+        <p id = "message"></p>
+        <p><input id="groupID" type="hidden" value="{{group.id}}" readonly> </p>
+        <p> Group Name: <input id="groupName" type="text" value="{{group.name}}"> </p>
+        <p> Description: <input id="groupDesc" type="text" value="{{group.description}}"> </p>
+        <p><input id="teams" type="hidden" value="{{group.teams}}" readonly> </p>
+        <p><input id="userID" type="hidden" value="{{group.userId}}" readonly> </p>
+        <p><input id="token" type="hidden" value="{{token}}" readonly> </p>
+        <p> <button id="btn_update"> Edit Group </button></p>
+    </main>
+</html>

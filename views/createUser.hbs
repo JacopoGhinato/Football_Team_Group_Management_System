@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focaccia Web API - Logon</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Focaccia Web API</h1>
+    </header>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/groups">Groups</a>
+    </nav>
+    <main>
+        <h4>Logon</h4>
+        <form action = "/users" method="post">
+            <label for="textUsername">Username:</label>
+            <input type="text" id="textUsername" name="userName">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password">
+            <input type="submit" value = "Submit">
+        </form>
+    </main>
+</body>
+</html>

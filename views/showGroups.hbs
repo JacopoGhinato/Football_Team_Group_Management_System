@@ -1,0 +1,27 @@
+
+
+<html>
+    <head>
+        <title>Foccacia Web API</title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <!-- Navigation Menu -->
+        <nav>
+            <a href="/">Home</a>
+            <a href="/createGroups">Create a Group</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            <h1>All User Groups: </h1>
+
+            {{#each groups}}
+                <div class="group-item">
+                    <a href="/groups/{{id}}">{{name}}</a>
+                    <p>Description: {{description}}</p>
+                </div>
+            {{/each}}
+        </main>
+    </body>
+</html>

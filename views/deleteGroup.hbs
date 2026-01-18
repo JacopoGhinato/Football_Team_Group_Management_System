@@ -1,0 +1,21 @@
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focaccia Web API</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script type='text/javascript' src="/javascript/deleteGroup.js" defer></script>
+</head>
+<body>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/groups">Groups</a>
+    </nav>
+    <main>
+        <h4>Delete Group</h4>
+        <p id = "message"></p>
+        <p><input id="groupID" type="hidden" value="{{group.id}}" readonly> </p>
+        <p><input id="token" type="hidden" value="{{token}}" readonly> </p>
+        <p> <button type="submit" id="btn_delete" style="background-color: #ff4d4d; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;"> Delete Group </button></p>
+    </main>
+
+</body>
+</html>

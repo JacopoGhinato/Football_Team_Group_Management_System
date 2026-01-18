@@ -1,0 +1,36 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Application</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+   
+    <nav>
+        <a href="/">Home</a>
+        <a href="/groups">Groups</a>
+    </nav>
+    <main>
+        <h2>Team Information</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Logo</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>{{team.name}}</td>
+                    <td><img src="{{team.logo}}"></td>
+                    <td>
+                        <a href="/leagues?teamId={{team.id}}" class="btn">Search Leagues</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

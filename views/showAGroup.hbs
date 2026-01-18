@@ -1,0 +1,55 @@
+
+ <html>
+    <head>
+        <title> Foccacia Web API</title>
+        <link rel="stylesheet" href="/css/style.css"> </head>
+        <script type='text/javascript' src="/javascript/removeTeam.js" defer></script>
+    <body>
+        <!--- Menu --->
+        <a href="/">Home</a> 
+        <a href="/groups">Groups</a> 
+        <a href="/groups/{{group.id}}/teams">Add Teams</a>
+        <a href="/groups/{{group.id}}/delete">Delete Group</a>
+        <a href="/groups/{{group.id}}/edit">Edit Group</a>
+
+        <h1> Group Info </h1>
+        <ul>
+            <li><strong>Identifier:</strong> {{group.id}}</li>
+            <li><strong>Name:</strong> {{group.name}}</li>
+            <li><strong>Description:</strong> {{group.description}}</li>
+        </ul>
+        <h2>Teams</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Stadium</th>
+                    <th>League</th>
+                    <th>Season</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each group.teams}}
+                <tr>
+                    <td>{{this.teamId}}</td>
+                    <td>{{this.name}}</td>
+                    <td>{{this.stadium}}</td>
+                    <td>{{this.league}}</td>
+                    <td>{{this.season}}</td>
+                    <td>
+                        <p id="message"></p>
+                        <input type="hidden" class="group-id" value="{{../group.id}}">
+                        <input type="hidden" class="token" value="{{../token}}">
+                        <input type="hidden" class="team-id" value="{{this.teamId}}">
+                        <input type="hidden" class="league-id" value="{{this.leagueId}}">
+                        <input type="hidden" class="season" value="{{this.season}}">
+                        <button type="submit" class="btn-remove-team">Remove Team</button>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </body>
+</html>      

@@ -1,0 +1,23 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focaccia Web API - Search Teams</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    
+    <nav>
+        <a href="/">Home</a>
+        <a href="/groups">Groups</a>
+    </nav>
+    <main>
+        <h2>Search Teams</h2>
+        <form method="GET" action="/teams" class="search-form">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter team name" required>
+            <button type="submit">Search</button>
+        </form>
+    </main>
+</body>
+</html>
